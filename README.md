@@ -47,6 +47,7 @@ Open [http://localhost:3000](http://localhost:3000). Run the quality checks and 
 npm run lint
 npm run typecheck
 npm run check:release-files
+npm run test:release-files
 npm run build
 npm run start
 ```
@@ -68,7 +69,7 @@ See [.env.example](.env.example). All document variables are server-only; do not
 
 Only the `cv` and `resume` document IDs are recognized. The server chooses a fixed filename or fixed private Blob pathname for each ID; request parameters cannot select a storage key. Responses are bounded to 8 MiB, must begin with a PDF signature, and must match the approved SHA-256 on every request. The CV is inline only when `?preview=1` is supplied; other responses download as attachments. Responses use private/no-store, noindex, and `nosniff` headers. Unknown IDs, missing configuration, storage errors, invalid PDFs, and altered bytes return 404. Private Blob URLs and credentials are never returned to the browser.
 
-The deployment file guard, `.gitignore`, and `.vercelignore` exclude the master prompt, private documents, environment files, credentials, and build/temp files. The prebuild guard inspects Git paths when a valid checkout is present and performs a full source-tree scan when Git metadata is unavailable, as in some hosted build environments. It fails closed if a usable Git index cannot be inspected. Review `git status` and the complete staged diff before any future commit.
+The deployment file guard, `.gitignore`, and `.vercelignore` exclude the master prompt, private documents, environment files, credentials, and build/temp files. The prebuild guard inspects Git paths when a valid checkout is present and performs a full source-tree scan when Git metadata is unavailable, as in some hosted build environments. It scans rather than exempts `.vercel`, allowing ordinary generated metadata while still rejecting secrets, private files, and symlinks within it. Run `npm run test:release-files` for regression coverage. The guard fails closed if a usable Git index cannot be inspected. Review `git status` and the complete staged diff before any future commit.
 
 ## Vercel deployment preparation
 

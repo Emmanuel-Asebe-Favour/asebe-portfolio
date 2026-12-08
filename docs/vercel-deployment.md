@@ -59,12 +59,13 @@ SEO configuration reads a validated HTTPS root origin from `ASEBE_SITE_URL`. Whe
 
 ## Release and verification checklist
 
-The `prebuild` hook runs `npm run check:release-files`. The guard uses tracked, staged, and non-ignored untracked file listings in a valid Git checkout. If `.git` is absent or invalid, it recursively checks the complete deployment source tree without invoking Git. It rejects sensitive filenames and paths (including environment files other than `.env.example`, private documents, PDFs, keys, master prompts, `.vercel`, and confidential directories), symlinks, and recognized secret patterns in text. Generated dependency/build directories are skipped. If Git metadata is detected but its index or staged diff cannot be read, the check fails closed. Do not remove or bypass this guard.
+The `prebuild` hook runs `npm run check:release-files`. The guard uses tracked, staged, and non-ignored untracked file listings in a valid Git checkout. If `.git` is absent or invalid, it recursively checks the complete deployment source tree without invoking Git. It rejects sensitive filenames and paths (including environment files other than `.env.example`, private documents, PDFs, keys, master prompts, and confidential directories), symlinks, and recognized secret patterns in text. Vercel may create `.vercel` before the prebuild hook. The guard scans its contents, including generated `.vercel/project.json` and `.vercel/output/config.json` metadata, rather than skipping the directory; nested credentials, private documents, environment files, prompts, and symlinks remain errors. Vercel uses `project.json` for project linking ([project configuration guide](https://vercel.com/kb/guide/how-can-i-use-github-actions-with-vercel)) and `output/config.json` for the [Build Output API](https://vercel.com/docs/build-output-api/configuration). `.gitignore` and `.vercelignore` exclude `.vercel` from repository commits and CLI source uploads. Generated dependency/build directories are skipped. If Git metadata is detected but its index or staged diff cannot be read, the check fails closed. Regression tests cover accepted Vercel metadata and rejected sensitive files in both Git and Git-free contexts. Do not remove or bypass this guard.
 
 Before any release, inspect the complete working tree and ensure the private master prompt, private documents, secrets, dependencies, build output, temporary files, and confidential material are excluded. Run:
 
 ```sh
 npm run check:release-files
+npm run test:release-files
 npm run lint
 npm run typecheck
 npm audit --audit-level=moderate

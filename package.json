@@ -10,6 +10,7 @@
     "prebuild": "npm run check:release-files",
     "build": "next build",
     "check:release-files": "node scripts/check-release-files.mjs",
+    "test:release-files": "node scripts/test-release-files.mjs",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit"

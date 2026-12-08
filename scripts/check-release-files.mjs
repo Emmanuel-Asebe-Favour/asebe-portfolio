@@ -7,7 +7,7 @@ const issues = new Set();
 const secretPatterns = [
   /-----BEGIN (?:[\w ]+ )?PRIVATE KEY-----/,
   /\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|(?:AKIA|ASIA)[A-Z0-9]{16}|sk_live_[A-Za-z0-9]{20,})\b/,
-  /\b[A-Z][A-Z0-9_]*(?:API_KEY|ACCESS_KEY|ACCESS_TOKEN|AUTH_TOKEN|CLIENT_SECRET|DATABASE_URL|PRIVATE_KEY|READ_WRITE_TOKEN|SECRET_KEY|SERVICE_ROLE_KEY|PASSWORD|TOKEN)\s*[:=]\s*["']?[A-Za-z0-9_\/+.-]{20,}/i,
+  /\b[A-Z][A-Z0-9_]*(?:API_KEY|ACCESS_KEY|ACCESS_TOKEN|AUTH_TOKEN|CLIENT_SECRET|CREDENTIALS?|DATABASE_URL|KEY|PRIVATE_KEY|READ_WRITE_TOKEN|SECRET|SECRET_KEY|SERVICE_ROLE_KEY|PASSWORD|TOKEN)["']?\s*[:=]\s*["']?[A-Za-z0-9_\/+.-]{20,}/i,
 ];
 const textExtensions = new Set([
   ".conf", ".css", ".html", ".ini", ".js", ".json", ".md", ".mdx", ".mjs",
@@ -15,7 +15,7 @@ const textExtensions = new Set([
 ]);
 const generatedDirectories = new Set([".git", ".next", "coverage", "node_modules", "out", ".turbo"]);
 const sensitiveDirectories = new Set([
-  ".aws", ".ssh", ".vercel", "confidential", "credential", "credentials",
+  ".aws", ".ssh", "confidential", "credential", "credentials",
   "private-documents", "secret", "secrets",
 ]);
 
@@ -31,7 +31,7 @@ function rejectSensitivePath(path) {
     /\.(?:pdf|pem|key|p12|pfx)$/i.test(name) ||
     /\.(?:secret|credentials?)$/i.test(name) ||
     /^(?:credentials?|secrets?)\.(?:json|ya?ml|toml|ini|conf|txt)$/i.test(name) ||
-    /(?:^|\/)(?:private-documents|\.vercel|confidential|secrets?|credentials?|\.aws|\.ssh)(?:\/|$)/i.test(normalized) ||
+    /(?:^|\/)(?:private-documents|confidential|secrets?|credentials?|\.aws|\.ssh)(?:\/|$)/i.test(normalized) ||
     /^(?:\.npmrc|\.pypirc|\.netrc|id_(?:rsa|ed25519)|authorized_keys)$/i.test(name) ||
     /MASTER_PROMPT/i.test(name)
   ) {
@@ -111,7 +111,29 @@ function inspectGitReleaseFiles() {
   }
 
   console.log("Git release paths and staged text inspected.");
+  inspectVercelMetadata();
   return true;
+}
+
+function inspectVercelMetadata() {
+  const path = join(root, ".vercel");
+  let info;
+  try {
+    info = lstatSync(path);
+  } catch (error) {
+    if (error?.code === "ENOENT") return;
+    throw error;
+  }
+
+  if (info.isSymbolicLink()) {
+    issues.add(".vercel");
+  } else if (info.isDirectory()) {
+    // Vercel may materialize project and Build Output API metadata before prebuild.
+    // Scan every entry; the directory itself is not a blanket exemption.
+    inspectFilesystem(path);
+  } else {
+    issues.add(".vercel");
+  }
 }
 
 if (inspectGitReleaseFiles()) {
