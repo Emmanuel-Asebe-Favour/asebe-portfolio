@@ -59,6 +59,8 @@ SEO configuration reads a validated HTTPS root origin from `ASEBE_SITE_URL`. Whe
 
 ## Release and verification checklist
 
+The `prebuild` hook runs `npm run check:release-files`. The guard uses tracked, staged, and non-ignored untracked file listings in a valid Git checkout. If `.git` is absent or invalid, it recursively checks the complete deployment source tree without invoking Git. It rejects sensitive filenames and paths (including environment files other than `.env.example`, private documents, PDFs, keys, master prompts, `.vercel`, and confidential directories), symlinks, and recognized secret patterns in text. Generated dependency/build directories are skipped. If Git metadata is detected but its index or staged diff cannot be read, the check fails closed. Do not remove or bypass this guard.
+
 Before any release, inspect the complete working tree and ensure the private master prompt, private documents, secrets, dependencies, build output, temporary files, and confidential material are excluded. Run:
 
 ```sh

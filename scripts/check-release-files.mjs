@@ -1,58 +1,124 @@
-import { execFileSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import { existsSync, lstatSync, readdirSync, readFileSync } from "node:fs";
-import { basename, extname, join } from "node:path";
+import { basename, extname, join, relative, resolve, sep } from "node:path";
 
+const root = resolve(process.cwd());
 const issues = new Set();
 const secretPatterns = [
   /-----BEGIN (?:[\w ]+ )?PRIVATE KEY-----/,
   /\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|(?:AKIA|ASIA)[A-Z0-9]{16}|sk_live_[A-Za-z0-9]{20,})\b/,
+  /\b[A-Z][A-Z0-9_]*(?:API_KEY|ACCESS_KEY|ACCESS_TOKEN|AUTH_TOKEN|CLIENT_SECRET|DATABASE_URL|PRIVATE_KEY|READ_WRITE_TOKEN|SECRET_KEY|SERVICE_ROLE_KEY|PASSWORD|TOKEN)\s*[:=]\s*["']?[A-Za-z0-9_\/+.-]{20,}/i,
 ];
-const textExtensions = new Set([".ts", ".tsx", ".js", ".mjs", ".json", ".md", ".mdx", ".yml", ".yaml", ".toml", ".css"]);
+const textExtensions = new Set([
+  ".conf", ".css", ".html", ".ini", ".js", ".json", ".md", ".mdx", ".mjs",
+  ".properties", ".sh", ".toml", ".ts", ".tsx", ".txt", ".xml", ".yaml", ".yml",
+]);
+const generatedDirectories = new Set([".git", ".next", "coverage", "node_modules", "out", ".turbo"]);
+const sensitiveDirectories = new Set([
+  ".aws", ".ssh", ".vercel", "confidential", "credential", "credentials",
+  "private-documents", "secret", "secrets",
+]);
+
+function normalizePath(path) {
+  return path.split(sep).join("/");
+}
 
 function rejectSensitivePath(path) {
-  const name = basename(path);
+  const normalized = normalizePath(path);
+  const name = basename(normalized);
   if (
-    /^\.env(?:\.|$)/.test(name) && name !== ".env.example" ||
+    (/^\.env(?:\.|$)/.test(name) && name !== ".env.example") ||
     /\.(?:pdf|pem|key|p12|pfx)$/i.test(name) ||
-    /(?:^|\/)(?:private-documents|\.vercel)(?:\/|$)/.test(path) ||
+    /\.(?:secret|credentials?)$/i.test(name) ||
+    /^(?:credentials?|secrets?)\.(?:json|ya?ml|toml|ini|conf|txt)$/i.test(name) ||
+    /(?:^|\/)(?:private-documents|\.vercel|confidential|secrets?|credentials?|\.aws|\.ssh)(?:\/|$)/i.test(normalized) ||
+    /^(?:\.npmrc|\.pypirc|\.netrc|id_(?:rsa|ed25519)|authorized_keys)$/i.test(name) ||
     /MASTER_PROMPT/i.test(name)
-  ) issues.add(path);
+  ) {
+    issues.add(normalized);
+  }
+}
+
+function isTextFile(path) {
+  return textExtensions.has(extname(path).toLowerCase()) || basename(path) === ".env.example";
 }
 
 function checkText(path, content) {
   if (secretPatterns.some((pattern) => pattern.test(content))) issues.add(path);
 }
 
-function inspectPublic(directory) {
+function inspectFilesystem(directory) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
-    const path = join(directory, entry.name);
+    const absolutePath = join(directory, entry.name);
+    const path = normalizePath(relative(root, absolutePath));
     rejectSensitivePath(path);
-    if (entry.isSymbolicLink()) issues.add(path);
-    if (entry.isDirectory()) inspectPublic(path);
+
+    if (entry.isSymbolicLink()) {
+      issues.add(path);
+      continue;
+    }
+
+    if (entry.isDirectory()) {
+      if (!generatedDirectories.has(entry.name) && !sensitiveDirectories.has(entry.name)) {
+        inspectFilesystem(absolutePath);
+      }
+      continue;
+    }
+
+    if (entry.isFile() && isTextFile(path)) {
+      checkText(path, readFileSync(absolutePath, "utf8"));
+    }
   }
 }
 
-if (existsSync("public")) inspectPublic("public");
+function git(args, options = {}) {
+  return spawnSync("git", args, { cwd: root, encoding: "utf8", ...options });
+}
 
-if (existsSync(".git")) {
-  const git = (...args) => execFileSync("git", args, { encoding: "utf8" });
-  const paths = git("ls-files", "--cached", "--others", "--exclude-standard", "-z").split("\0").filter(Boolean);
+function inspectGitReleaseFiles() {
+  const rootResult = git(["rev-parse", "--show-toplevel"]);
+  if (rootResult.status !== 0 || resolve(rootResult.stdout.trim()) !== root) return false;
 
+  const listed = git(["ls-files", "--cached", "--others", "--exclude-standard", "-z"]);
+  if (listed.status !== 0) {
+    issues.add("Git index could not be inspected");
+    return true;
+  }
+
+  const paths = listed.stdout.split("\0").filter(Boolean);
   for (const path of paths) {
     rejectSensitivePath(path);
-    if (!existsSync(path)) continue;
-    const info = lstatSync(path);
-    if (info.isFile() && textExtensions.has(extname(path))) {
-      checkText(path, readFileSync(path, "utf8"));
+    const absolutePath = resolve(root, path);
+    if (!absolutePath.startsWith(`${root}${sep}`) || !existsSync(absolutePath)) continue;
+    const info = lstatSync(absolutePath);
+    if (info.isSymbolicLink()) issues.add(normalizePath(path));
+    if (info.isFile() && isTextFile(path)) {
+      checkText(normalizePath(path), readFileSync(absolutePath, "utf8"));
     }
   }
 
-  const staged = git("diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z").split("\0").filter(Boolean);
-  for (const path of staged) {
-    if (textExtensions.has(extname(path))) checkText(path, git("show", `:${path}`));
+  const staged = git(["diff", "--cached", "--name-only", "--diff-filter=ACMR", "-z"]);
+  if (staged.status !== 0) {
+    issues.add("Git staged content could not be inspected");
+    return true;
   }
+
+  for (const path of staged.stdout.split("\0").filter(Boolean)) {
+    if (!isTextFile(path)) continue;
+    const content = git(["show", `:${path}`]);
+    if (content.status !== 0) issues.add(normalizePath(path));
+    else checkText(normalizePath(path), content.stdout);
+  }
+
+  console.log("Git release paths and staged text inspected.");
+  return true;
+}
+
+if (inspectGitReleaseFiles()) {
+  if (existsSync("public")) inspectFilesystem(resolve("public"));
 } else {
-  console.log("Git index unavailable in this build context. Public asset paths were checked.");
+  console.log("Git metadata unavailable; validating the complete source filesystem.");
+  inspectFilesystem(root);
 }
 
 if (issues.size > 0) {
