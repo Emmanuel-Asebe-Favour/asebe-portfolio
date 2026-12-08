@@ -14,8 +14,8 @@ export function Contact() {
         <SectionHeading
           id="contact-heading"
           label="Contact"
-          heading="Let's build something meaningful."
-          introduction="I’m interested in software engineering roles and internships, and in freelance or collaborative work in backend engineering, AI, and creative technology."
+          heading="Open to meaningful conversations."
+          introduction="I’m open to software engineering roles, internships, professional networking, and conversations about backend engineering, AI, and creative technology."
         />
         <div className={styles.contactLinks}>
           <a className={styles.sectionLink} href={`mailto:${site.email}`}>Email me</a>

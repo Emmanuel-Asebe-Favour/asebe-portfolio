@@ -4,7 +4,7 @@ These requirements summarize the 26-section private master development prompt. S
 
 ## Identity and audience
 
-Build a formal professional portfolio for **Emmanuel Asebe Favour**, branded **ASEBE**. Present the title **Backend Developer & AI-Native Engineer**, location **Nigeria**, the supplied email address, confirmed GitHub profile, and confirmed LinkedIn profile at `https://www.linkedin.com/in/emmanuel-asebe-favour-432b12454`. Keep profile URLs centralized and use the approved LinkedIn URL in hero, contact, footer, and Person structured data. Serve recruiters, employers, founders, clients, collaborators, and open-source communities. Describe expertise and current learning accurately.
+Build a formal professional portfolio for **Emmanuel Asebe Favour**, branded **ASEBE**. Present the title **Backend Developer & AI-Native Engineer**, location **Nigeria**, the supplied email address, confirmed GitHub profile, and confirmed LinkedIn profile at `https://www.linkedin.com/in/emmanuel-asebe-favour-432b12454`. Keep profile URLs centralized and use the approved LinkedIn URL in hero, contact, footer, and Person structured data. Serve recruiters, employers, engineering collaborators, and open-source communities. Describe expertise and current learning accurately.
 
 ## Public experience
 
@@ -23,7 +23,7 @@ Build a formal professional portfolio for **Emmanuel Asebe Favour**, branded **A
 | Creative Studio | Prepare a reusable gallery for supplied images, videos, descriptions, and links covering production, editing, storytelling, content creation, and AI-assisted creative workflows. |
 | Blog | Use local Markdown or MDX. Support article pages, metadata, categories, and reading time. Publish owner-supplied articles. |
 | Professional References | Place immediately before Contact. Use **REFERENCES**, **People who know my work.**, and “Professional references are available upon request.” Do not display individual names or positions. Use a typed, reusable editorial notice with a thin border and generous whitespace. Link **Get in touch →** to Contact. |
-| Contact | Show the confirmed email, GitHub, and LinkedIn links. Communicate interest in engineering, internships, collaborations, freelance work, and creative technology. Email is suitable initially. Any delivery feedback requires a real delivery mechanism. |
+| Contact | Show the confirmed email, GitHub, and LinkedIn links for professional networking, engineering roles, internships, and collaboration. Email is suitable initially. Any delivery feedback requires a real delivery mechanism. |
 | Footer | Present the ASEBE brand and professional identity with shortcuts to Projects, Contact, and the top of the page. |
 | Documents and photograph | Place the supplied portrait to the right of the desktop hero headline and stack it on mobile. Preserve its proportions and optimize delivery. Review the private CV and résumé for accuracy and privacy, then enable preview and download only after the owner approves the exact bytes. Serve PDFs from fixed endpoints with a matching approval hash. See [publishing.md](docs/publishing.md). |
 

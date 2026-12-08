@@ -1,12 +1,12 @@
 # Vercel deployment preparation
 
-This guide prepares the repository for a later, explicitly approved Phase 5B release. It does not authorize Vercel account changes, project or Blob creation, document upload, commit, push, or deployment.
+The repository's initial commit is published to GitHub `main`. This guide prepares for a later, explicitly approved Vercel release. It does not authorize Vercel account changes, project or Blob creation, document upload, or deployment.
 
 ## Proposed origin and plan
 
 The proposed URL is `https://asebe-portfolio.vercel.app`. A read-only HTTPS check on 2026-12-08 returned Vercel `404 DEPLOYMENT_NOT_FOUND`. This confirms that no deployment currently serves the URL, but does not prove the name is available or assigned to this project. No Vercel project exists yet, so availability and assignment must be confirmed in Vercel when the project is created. Keep `ASEBE_SITE_URL` unset until the actual Production URL shown in Project Settings or the deployment dashboard is confirmed by the owner. Do not use the proposal as a canonical URL before then.
 
-Prepare for Vercel Hobby subject to eligibility. Vercel currently describes Hobby as for personal, non-commercial use. This portfolio offers freelance services, so the owner must confirm that intended use is eligible before choosing Hobby. If it is not eligible, a paid Pro plan may be required; do not purchase or upgrade without separate authorization. See [Vercel plan pricing and use](https://vercel.com/pricing), [Hobby plan terms](https://vercel.com/legal/terms), and [Hobby limits](https://vercel.com/docs/plans/hobby).
+The owner selected Vercel Hobby for this personal, non-commercial professional portfolio. Keep the content focused on professional identity, employment, networking, and collaboration; do not add service advertisements, paid freelance offers, or client solicitation. Recheck current Hobby terms and quotas in the account before setup. No subscription, paid add-on, or custom domain is authorized. See [Vercel plan pricing and use](https://vercel.com/pricing), [Hobby plan terms](https://vercel.com/legal/terms), and [Hobby limits](https://vercel.com/docs/plans/hobby).
 
 Private Blob is available on all Vercel plans. Hobby currently includes bounded free usage; when limits are exceeded, Blob access is blocked until the quota period resets rather than billed as overage. Confirm current account limits before setup. No Blob store has been created. See [Blob usage and pricing](https://vercel.com/docs/vercel-blob/usage-and-pricing) and [private storage](https://vercel.com/docs/vercel-blob/private-storage).
 
@@ -73,7 +73,7 @@ Then verify local and hosted document preview/download behavior, exact bytes, co
 
 ## Dashboard checklist
 
-- Confirm plan eligibility and current Hobby quotas before selecting a plan or creating a storage resource.
+- Confirm current Hobby terms and quotas before project and storage setup.
 - Import the connected GitHub repository and configure the repository root as the project root.
 - Confirm `main`, Next.js, Node.js 26.x, and preview deployment protection.
 - Create and connect a private Blob store only after Phase 5B authorization; use OIDC and check limits.

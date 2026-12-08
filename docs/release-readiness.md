@@ -1,6 +1,6 @@
 # Release readiness
 
-Phase 4 testing and optimization are complete locally. Phase 5A prepares production configuration only; there has been no commit, push, paid-resource creation, document upload, or deployment. Phase 5B requires explicit owner approval. The owner-proposed URL `https://asebe-portfolio.vercel.app` remains unverified, and `ASEBE_SITE_URL` remains unset. The owner-approved LinkedIn-enabled PDFs are active locally and protected by their exact SHA-256 approvals; previous versions are preserved privately.
+Phase 4 testing and optimization are complete locally. Phase 5A prepares production configuration. Phase 5B Part 1 has been published to GitHub `main`; no paid resource was created, no document was uploaded, and no deployment has occurred. Vercel project creation, Blob setup, upload, and deployment still require the owner's explicit approval. The owner-proposed URL `https://asebe-portfolio.vercel.app` remains unverified, and `ASEBE_SITE_URL` remains unset. The owner-approved LinkedIn-enabled PDFs are active locally and protected by their exact SHA-256 approvals; previous versions are preserved privately.
 
 ## Private document storage
 

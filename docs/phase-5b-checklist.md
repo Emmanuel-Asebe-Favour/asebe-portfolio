@@ -1,6 +1,6 @@
 # Phase 5B GitHub and deployment checklist
 
-This checklist is prepared for review. It does not authorize committing, pushing, creating resources, uploading documents, or deployment. Perform those steps only after explicit Phase 5B authorization.
+The initial GitHub publication requirements in this checklist are complete: the reviewed initial commit is on `main`. This document now serves as the remaining deployment preparation checklist. Vercel account/project/Blob setup, document upload, and deployment require separate explicit owner authorization.
 
 ## Reference privacy
 
@@ -118,13 +118,13 @@ Keep all of the following out of Git and Vercel build uploads:
 
 ## Connect GitHub to Vercel
 
-1. Confirm the intended Vercel plan fits the site's use. Vercel describes Hobby as personal, non-commercial use; because the portfolio offers freelance work, confirm eligibility before selecting Hobby. If eligibility is unclear, pause and decide whether to use another free provider. Do not start a paid plan, purchase add-ons, or buy a custom domain.
+1. The owner selected Vercel Hobby for a personal, non-commercial professional portfolio. Keep the site focused on professional identity, employment opportunities, networking, and collaboration. Do not add service advertisements, paid freelance offers, or client solicitation. Confirm current Hobby terms and quotas in the account before setup. Do not start a paid plan, purchase add-ons, or buy a custom domain.
 2. After Phase 5B authorization, create or sign into a Vercel personal account using GitHub, then choose **Add New → Project**. Import `Emmanuel-Asebe-Favour/asebe-portfolio` from GitHub. Grant the integration access only to this repository where possible.
 3. Use `main` as the Production Branch, the Next.js framework preset, repository root `./`, and Node.js `26.x`. Keep the default Next build and output settings. Enable deployment protection for preview deployments.
 4. Create and connect a **private** Vercel Blob store only after Phase 5B authorization. Hobby includes bounded Blob usage; confirm current quotas before creating the store. Use Vercel project-scoped OIDC rather than a static token where available.
 5. Set server-only Production variables: `ASEBE_DOCUMENTS_PROVIDER=vercel-blob`, `ASEBE_CV_SHA256=39340198133e15f22834aeb23e96e67bc2aae1679c52bdb759920f9c9325b551`, and `ASEBE_RESUME_SHA256=0049b2cfd80aac2ff32a93c7f7cd3fa1b9ac38aaae95ba2d80d3d4458314187d`. Vercel supplies `BLOB_STORE_ID` and the runtime OIDC credential; use `BLOB_READ_WRITE_TOKEN` only as an optional server-only fallback. Do not configure `ASEBE_DOCUMENTS_DIR` in Vercel.
 6. Upload only the exact owner-approved PDF bytes to `approved/v1/Emmanuel_Asebe_Favour_CV.pdf` and `approved/v1/Emmanuel_Asebe_Favour_Resume.pdf` in the private store. Verify the stored bytes match the hashes above. Never publish Blob URLs.
 7. Do not set `ASEBE_SITE_URL` yet. `https://asebe-portfolio.vercel.app` is only the preferred proposed URL; its current response is `404 DEPLOYMENT_NOT_FOUND`, which does not establish availability or project assignment. Confirm the actual Production URL after Vercel assigns it, then obtain owner confirmation before configuring canonical metadata.
-8. Only after the owner's Phase 5B approval, commit and push the reviewed initial commit, deploy, and verify the homepage, project/blog routes, canonical/OG metadata, robots, sitemap, security headers, and all approved document responses. Verify preview and download bytes and headers, and test unknown IDs, missing hashes, altered content, and storage failures.
+8. The reviewed initial commit is already published. Only after explicit deployment approval, configure and deploy, then verify the homepage, project/blog routes, canonical/OG metadata, robots, sitemap, security headers, and approved document responses. Verify preview and download bytes and headers, and test unknown IDs, missing hashes, altered content, and storage failures.
 
 Required environment names and additional verification detail are in [Vercel deployment preparation](vercel-deployment.md). The current mobile Lighthouse TBT variability, pending manual screen-reader review, untagged PDFs, and inline-script/style CSP allowance remain documented limitations; do not claim full WCAG certification.
