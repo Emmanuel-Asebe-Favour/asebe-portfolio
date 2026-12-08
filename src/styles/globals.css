@@ -1,0 +1,110 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@font-face {
+  font-family: "Bodoni Moda Variable";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-standard-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Bodoni Moda Variable";
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-standard-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+:root {
+  color-scheme: light dark;
+  --color-canvas: light-dark(#f5f1e8, #151412);
+  --color-surface: light-dark(#f9f5ed, #1c1a17);
+  --color-tint: light-dark(#ebe4d9, #29251f);
+  --color-ink: light-dark(#25201b, #f3ecdf);
+  --color-muted: light-dark(#5f5348, #c6bba9);
+  --color-line: light-dark(#cfc3b3, #51483e);
+  --color-control-line: light-dark(#8c7a67, #81745f);
+  --color-accent: light-dark(#6b5038, #cbb28e);
+  --editorial-grid: light-dark(rgb(107 80 56 / 8%), rgb(243 236 223 / 7%));
+  --font-body: "Inter Variable", system-ui, sans-serif;
+  --font-display: "Bodoni Moda Variable", Georgia, serif;
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --page-gutter: clamp(1rem, 4.5vw, 3rem);
+  --section-space: clamp(3rem, 8vw, 7rem);
+  --text-width: 67ch;
+}
+
+@theme inline {
+  --color-portfolio-canvas: var(--color-canvas);
+  --color-portfolio-surface: var(--color-surface);
+  --color-portfolio-ink: var(--color-ink);
+  --color-portfolio-accent: var(--color-accent);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font: 1rem / 1.65 var(--font-body);
+}
+
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+h1, h2, h3 { line-height: 1.15; }
+h1, h2 { font-family: var(--font-display); font-weight: 400; }
+h1 { max-width: 13ch; font-size: clamp(2.6rem, 8vw, 7rem); letter-spacing: -0.045em; }
+h2 { font-size: clamp(2rem, 5vw, 4.25rem); letter-spacing: -0.04em; }
+h3 { font-size: 1.25rem; }
+a { color: var(--color-accent); text-underline-offset: 0.24em; }
+a:hover { text-decoration-thickness: 0.14em; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  inset: var(--space-3) auto auto var(--space-3);
+  padding: var(--space-1) var(--space-3);
+  background: var(--color-surface);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: none; }
+.theme-toggle {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-control-line);
+  background: var(--color-surface);
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.theme-toggle:hover { background: var(--color-tint); }
+
+.section-heading { margin-bottom: var(--space-5); }
+.section-label, dt { color: var(--color-accent); font-size: 0.875rem; font-weight: 700; }
+.section-label { margin-bottom: var(--space-2); letter-spacing: 0.09em; text-transform: uppercase; }
+.section-intro { max-width: var(--text-width); margin-top: var(--space-3); color: var(--color-muted); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle { transition: background-color 150ms ease; }
+}

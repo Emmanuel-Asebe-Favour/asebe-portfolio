@@ -1,0 +1,599 @@
+/* The masthead, hero, and editorial sections align to a shared measure. */
+.mastheadInner,
+.heroInner,
+.sectionInner,
+.footerInner {
+  width: min(84rem, 100% - 2 * var(--page-gutter));
+  margin-inline: auto;
+}
+
+.mastheadInner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem clamp(0.65rem, 2.5vw, 2rem);
+  min-height: 5rem;
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.wordmark {
+  flex: 1;
+  color: var(--color-ink);
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  font-weight: 650;
+  letter-spacing: 0.13em;
+  text-decoration: none;
+}
+
+.masthead .desktopNav {
+  display: none;
+}
+
+.desktopNav a,
+.mobileMenu nav a,
+.mobileMenu summary {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.desktopNav a:hover,
+.mobileMenu nav a:hover,
+.mobileMenu summary:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+}
+
+.mobileMenu summary {
+  cursor: pointer;
+  list-style: none;
+  padding-inline: 0.5rem;
+}
+
+.mobileMenu summary::-webkit-details-marker { display: none; }
+.mobileMenu[open] summary { color: var(--color-accent); }
+
+.mobileMenu nav {
+  position: absolute;
+  z-index: 2;
+  inset: 100% 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-line);
+  background-color: var(--color-surface);
+}
+
+.mobileMenu nav a {
+  padding-inline: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.masthead button {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.masthead button:hover {
+  background-color: var(--color-tint);
+}
+
+.hero {
+  background-image:
+    linear-gradient(to right, var(--editorial-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--editorial-grid) 1px, transparent 1px);
+  background-position: center top;
+  background-size: clamp(4rem, 9vw, 9rem) clamp(4rem, 9vw, 9rem);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.heroInner {
+  padding-block: clamp(3rem, 9vw, 8rem) clamp(3.25rem, 7vw, 6rem);
+}
+
+.heroWithPortrait {
+  display: grid;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 5rem);
+}
+
+.heroCopy {
+  min-width: 0;
+}
+
+.heroPortrait {
+  width: min(100%, 18rem);
+  margin: 0;
+}
+
+@media (min-width: 64rem) {
+  .heroWithPortrait {
+    grid-template-columns: minmax(0, 2.15fr) minmax(0, 1fr);
+  }
+
+  .heroWithPortrait .headline {
+    font-size: clamp(3rem, 6.85vw, 7rem);
+  }
+
+  .heroWithPortrait .heroDetails {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroWithPortrait .introduction,
+  .heroWithPortrait .actions {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .heroPortrait {
+    justify-self: end;
+    width: 100%;
+  }
+}
+
+.role {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  color: var(--color-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.role::before {
+  content: "";
+  flex: 0 0 clamp(1rem, 4vw, 3rem);
+  height: 1px;
+  background: currentColor;
+}
+
+.headline {
+  max-width: none;
+  margin-block: clamp(1.75rem, 4vw, 3.5rem) clamp(2rem, 5vw, 4.5rem);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 8.45vw, 8.5rem);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.055em;
+  overflow-wrap: anywhere;
+}
+
+.conclusion {
+  color: var(--color-accent);
+  font-style: italic;
+}
+
+.heroDetails {
+  display: grid;
+  align-items: start;
+  gap: clamp(1.25rem, 4vw, 3rem);
+  border-top: 1px solid var(--color-line);
+  padding-top: clamp(1.25rem, 3vw, 2rem);
+}
+
+.introduction {
+  max-width: 52ch;
+  color: var(--color-muted);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  align-self: start;
+  gap: 0.75rem clamp(1rem, 3vw, 1.75rem);
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.primaryAction {
+  padding-inline: 1.1rem;
+  background: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  color: var(--color-canvas);
+  text-decoration: none;
+}
+
+.primaryAction:hover {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.secondaryAction {
+  color: var(--color-ink);
+  text-decoration-color: var(--color-accent);
+}
+
+.editorialSection {
+  border-top: 1px solid var(--color-line);
+  padding-block: var(--section-space);
+}
+
+.editorialSection:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.sectionInner :global(.section-label) {
+  color: var(--color-accent);
+}
+
+.sectionInner h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.sectionInner h2 {
+  font-size: clamp(2.35rem, 6vw, 5rem);
+}
+
+.sectionInner :global(.section-intro),
+.referenceCard p {
+  color: var(--color-muted);
+}
+
+.referenceCard {
+  display: grid;
+  gap: var(--space-3);
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--color-line);
+  max-width: 48rem;
+}
+
+.referenceCard:hover {
+  border-color: var(--color-accent);
+}
+
+.sectionLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 2.75rem;
+  color: var(--color-accent);
+}
+
+.contactLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .conclusion { display: block; }
+
+  .heroDetails {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+
+  .actions {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .introduction {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .actions a { transition: background-color 180ms ease, color 180ms ease; }
+  .referenceCard { transition: border-color 180ms ease; }
+
+  @supports (animation-timeline: view()) {
+    .heroDetails {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+
+    @keyframes settle {
+      from { translate: 0 0.65rem; }
+      to { translate: 0 0; }
+    }
+  }
+}
+
+.aboutLayout {
+  display: grid;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.prose {
+  display: grid;
+  gap: var(--space-3);
+  max-width: var(--text-width);
+  color: var(--color-muted);
+}
+
+.philosophy {
+  align-self: start;
+  border-inline-start: 1px solid var(--color-accent);
+  padding-inline-start: var(--space-4);
+  color: var(--color-accent);
+  font: italic 400 clamp(1.75rem, 4vw, 3.25rem) / 1.16 var(--font-display);
+}
+
+.timeline,
+.educationList,
+.archiveList,
+.inlineList {
+  padding: 0;
+  list-style: none;
+}
+
+.timeline {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.timelineEntry {
+  display: grid;
+  gap: var(--space-4) var(--space-6);
+  border-top: 1px solid var(--color-line);
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+.timelineEntry h3,
+.projectCard h3,
+.skillGroup h3,
+.learning h3,
+.educationCard h3 {
+  margin-block: var(--space-1);
+  font: 400 clamp(1.65rem, 3.2vw, 2.55rem) / 1.16 var(--font-display);
+}
+
+.meta,
+.projectDetails dt {
+  color: var(--color-accent);
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.organization,
+.detailList,
+.projectSummary,
+.academicStatus,
+.footerInner p {
+  color: var(--color-muted);
+}
+
+.detailList {
+  padding-inline-start: 1.25rem;
+}
+
+.detailList li + li {
+  margin-top: 0.35rem;
+}
+
+.detailList li::marker {
+  color: var(--color-accent);
+}
+
+.flagship,
+.projectCard,
+.educationCard {
+  padding: clamp(1.25rem, 3.4vw, 3rem);
+  border: 1px solid var(--color-line);
+}
+
+.flagship {
+  display: grid;
+  gap: var(--space-5) clamp(2rem, 6vw, 6rem);
+  border-color: var(--color-accent);
+  background-color: var(--color-surface);
+  background-image:
+    linear-gradient(to right, var(--editorial-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--editorial-grid) 1px, transparent 1px);
+  background-size: 6rem 6rem;
+}
+
+.flagship h3 {
+  color: var(--color-ink);
+  font: 400 clamp(2.65rem, 7vw, 6rem) / 1.01 var(--font-display);
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+
+.projectSummary {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+}
+
+.projectCard h3 {
+  color: var(--color-ink);
+}
+
+.projectCategory,
+.projectStatus {
+  color: var(--color-accent);
+  font-size: 0.875rem;
+}
+
+.projectNote {
+  font-size: 0.875rem;
+}
+
+.projectSummary .sectionLink {
+  justify-self: start;
+}
+
+.projectDetails dd {
+  margin-top: var(--space-1);
+}
+
+.projectDetails dt:not(:first-child) {
+  margin-top: var(--space-4);
+}
+
+.inlineList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: var(--space-2);
+}
+
+.inlineList li {
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.projectGrid,
+.educationList {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.projectGrid {
+  margin-top: var(--space-4);
+}
+
+.projectCard {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.archiveList {
+  border-top: 1px solid var(--color-line);
+}
+
+.archiveList li {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.archiveList a {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  color: var(--color-ink);
+  text-decoration-color: var(--color-accent);
+}
+
+.browseProjects {
+  display: inline-block;
+  margin-top: var(--space-4);
+}
+
+.skillsGrid {
+  display: grid;
+  gap: var(--space-4) var(--space-5);
+}
+
+.skillGroup {
+  border-top: 1px solid var(--color-line);
+  padding-top: var(--space-3);
+}
+
+.learning {
+  margin-top: var(--space-5);
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--color-line);
+  border-inline-start-color: var(--color-accent);
+  background: var(--color-surface);
+}
+
+.educationCard {
+  display: grid;
+  gap: var(--space-2) var(--space-4);
+  border-inline-start-color: var(--color-accent);
+}
+
+.educationCard .detailList {
+  grid-column: 1 / -1;
+  margin-top: var(--space-2);
+}
+
+.academicStatus {
+  font-size: 0.875rem;
+}
+
+.footer {
+  padding-block: var(--space-5);
+  border-top: 1px solid var(--color-line);
+  background: var(--color-surface);
+}
+
+.footerInner,
+.footerLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+}
+
+.footerInner {
+  justify-content: space-between;
+}
+
+.footerInner p {
+  margin-top: var(--space-1);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 48rem) {
+  .aboutLayout {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+
+  .archiveList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-5);
+  }
+
+  .timelineEntry {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+
+  .flagship {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  }
+
+  .skillsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .educationCard {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+  }
+}
+
+@media (min-width: 62rem) {
+  .projectGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 84rem) {
+  .masthead .desktopNav {
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+    align-items: center;
+    gap: clamp(0.75rem, 1.6vw, 1.5rem);
+  }
+
+  .mobileMenu { display: none; }
+
+}
